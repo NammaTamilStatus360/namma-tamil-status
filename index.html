@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namma Tamil Status</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101426;color:white;font-family:Arial,sans-serif}
+header{background:#202b50;padding:22px;text-align:center}
+header h2{margin:0;color:#ffd54f}
+main{padding:18px}
+h3{color:#ffd54f}
+textarea{width:100%;height:130px;padding:14px;border-radius:12px;font-size:17px}
+button{border:0;border-radius:10px;padding:13px 18px;background:#ffb300;color:#171717;font-weight:bold;margin:8px 4px}
+.card{background:#202b50;padding:16px;border-radius:14px;margin-top:18px}
+#output{white-space:pre-wrap;font-size:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<h2>❤️ NAMMA TAMIL STATUS ❤️</h2>
+<p>உங்கள் தமிழ் ஸ்டேட்டஸ் உலகம்</p>
+</header>
+<main>
+<div class="card">
+<h3>✍️ உங்கள் ஸ்டேட்டஸ் எழுதுங்கள்</h3>
+<textarea id="msg" placeholder="இங்கே தமிழ் ஸ்டேட்டஸ் எழுதுங்கள்..."></textarea>
+<button onclick="showStatus()">ஸ்டேட்டஸ் உருவாக்கு</button>
+<button onclick="copyStatus()">Copy</button>
+</div>
+<div class="card">
+<h3>🌟 உங்கள் ஸ்டேட்டஸ்</h3>
+<div id="output">உங்கள் ஸ்டேட்டஸ் இங்கே வரும்...</div>
+</div>
+</main>
+<script>
+function showStatus(){
+document.getElementById('output').innerText=
+document.getElementById('msg').value || 'முதலில் ஸ்டேட்டஸ் எழுதுங்கள்!';
+}
+function copyStatus(){
+let t=document.getElementById('output').innerText;
+if(navigator.clipboard) navigator.clipboard.writeText(t);
+else alert('Copy வசதி இந்த browser-ல் கிடைக்கவில்லை');
+}
+</script>
+</body>
+</html>
